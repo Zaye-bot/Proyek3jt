@@ -1,5 +1,5 @@
 import { useEffect, useRef, type ReactNode } from 'react';
-import { AlertCircle, CheckCircle2, FlaskConical } from 'lucide-react';
+import { AlertCircle, CheckCircle2 } from 'lucide-react';
 import { AnimatedNumber } from '../../components/AnimatedNumber';
 import { useExitPresence } from '../../hooks/useExitPresence';
 import { useDialogFocus } from '../../hooks/useDialogFocus';
@@ -24,26 +24,6 @@ export function Badge({ children, tone = 'neutral' }: { children: ReactNode; ton
   );
 }
 
-export function DemoTBadge() {
-  return (
-    <span className="inline-flex items-center gap-1 rounded-full border border-[#D8CCB4] bg-[#EBE4D6] px-2.5 py-0.5 text-[11px] font-semibold tracking-wide text-[#5C4E34]">
-      <FlaskConical size={12} /> DEMO
-    </span>
-  );
-}
-
-export function DemoBanner({ children }: { children?: ReactNode }) {
-  return (
-    <div className="flex items-start gap-2.5 rounded-xl border border-[#D8CCB4] bg-[#EBE4D6] px-4 py-3 text-xs leading-relaxed text-[#5C4E34]">
-      <FlaskConical size={16} className="mt-0.5 shrink-0" />
-      <div>
-        <strong className="font-semibold">Mode DEMO — data tiruan, tidak tersimpan ke database.</strong>{' '}
-        {children ?? 'Data dan perubahan hanya berada di sesi contoh ini.'}
-      </div>
-    </div>
-  );
-}
-
 export function PageHeader({
   title,
   subtitle,
@@ -60,7 +40,6 @@ export function PageHeader({
       <div>
         <div className="flex items-center gap-2.5">
           <h1 className="font-editorial text-3xl font-semibold tracking-tight text-foreground">{title}</h1>
-          {!live && <DemoTBadge />}
           {live && (
             <span className="inline-flex items-center rounded-full border border-[#C3D8C7] bg-[#E5EFE6] px-2.5 py-0.5 text-[11px] font-semibold text-[#2F5B3A]">
               Langsung di website

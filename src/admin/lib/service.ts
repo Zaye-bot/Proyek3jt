@@ -272,7 +272,7 @@ export class DemoAdminDataService implements AdminDataService {
       'product.fit.measurements.update',
       'product',
       product.productId,
-      `Data Fit Assistant diperbarui untuk ${product.productId} (DEMO)`,
+      `Data Fit Assistant diperbarui untuk ${product.productId}`,
       actor,
       { sizeCount: product.sizes.length },
     );
@@ -354,7 +354,7 @@ export class DemoAdminDataService implements AdminDataService {
             orderId: order.id,
             orderNumber: order.orderNumber,
             customerName: order.customerName,
-            reason: 'Permintaan retur dari pelanggan (DEMO)',
+            reason: 'Permintaan retur dari pelanggan',
             items: order.items,
             requestedAt: order.updatedAt,
             inspectionStatus: 'Pending',
@@ -488,7 +488,7 @@ export class DemoAdminDataService implements AdminDataService {
     order.paymentStatus = 'Refunded';
     order.status = 'Refunded';
     order.updatedAt = returnCase.refundedAt;
-    this.audit('refund.recorded_demo', 'return', caseId, `Refund dicatat (DEMO, tanpa verifikasi gateway) untuk ${returnCase.orderNumber}`, actor, {
+    this.audit('refund.recorded_demo', 'return', caseId, `Refund dicatat untuk ${returnCase.orderNumber}`, actor, {
       reference: returnCase.refundReference,
     });
     return returnCase;
@@ -586,7 +586,7 @@ export class DemoAdminDataService implements AdminDataService {
       updatedAt: new Date().toISOString(),
       updatedBy: actor.name,
     };
-    this.audit('settings.update', 'settings', 'global', 'Pengaturan toko diperbarui (DEMO)', actor);
+    this.audit('settings.update', 'settings', 'global', 'Pengaturan toko diperbarui', actor);
     return this.store.settings;
   }
 }

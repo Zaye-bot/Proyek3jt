@@ -7,7 +7,7 @@ export function Hero() {
   useParallaxImage(imgRef);
   return (
     <section id="home" className="relative max-w-full overflow-hidden bg-background">
-      <div className="grid w-full grid-cols-1 lg:min-h-[calc(100vh-7rem)] lg:grid-cols-[52%_48%]">
+      <div className="grid w-full grid-cols-1 lg:min-h-screen lg:grid-cols-[52%_48%]">
         <div className="relative aspect-[4/5] w-full overflow-hidden bg-surface lg:aspect-auto lg:min-h-full">
           <div className="pointer-events-none absolute inset-0 z-10 bg-gradient-to-t from-background/40 via-transparent to-transparent" />
           <img

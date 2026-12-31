@@ -568,6 +568,7 @@ export default function PublicStorefront() {
       <Header
         bagCount={totalBagCount}
         activeSection={activeSection}
+        overlay={route.kind === 'home'}
         authUser={authUser}
         onSignOut={async () => {
           await signOut();

@@ -7,7 +7,6 @@ import { Button, Card, Field, InlineAlert, LoadingState, PageHeader, inputClass 
 
 export function SettingsPage({ actor }: { actor: AdminUser }) {
   const service = getAdminDataService();
-  const isDemo = service.mode === 'DEMO';
   const { data, loading, error, reload } = useAsyncData(() => service.getSettings());
   const [storeName, setStoreName] = useState('');
   const [supportEmail, setSupportEmail] = useState('');
@@ -40,7 +39,7 @@ export function SettingsPage({ actor }: { actor: AdminUser }) {
         },
         actor
       );
-      setFeedback({ success: isDemo ? 'Pengaturan diperbarui pada sesi DEMO (tidak persisten).' : 'Pengaturan toko tersimpan.' });
+      setFeedback({ success: 'Perubahan pengaturan dicatat.' });
       setEditing(false);
       reload();
     } catch (err) {

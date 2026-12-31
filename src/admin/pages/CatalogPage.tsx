@@ -23,7 +23,6 @@ import {
 import {
   Badge,
   Button,
-  DemoBanner,
   EmptyState,
   Field,
   InlineAlert,
@@ -113,7 +112,6 @@ export function CatalogPage({ isDemo = false, actor }: { isDemo?: boolean; actor
         }
       />
 
-      {isDemo && <DemoBanner />}
       <InlineAlert {...pageFeedback} />
 
       <div className="mb-5 flex flex-wrap items-center gap-3 rounded-2xl border border-line bg-card/80 px-4 py-3">
@@ -144,8 +142,8 @@ export function CatalogPage({ isDemo = false, actor }: { isDemo?: boolean; actor
       )}
       {!loading && !error && isDemo && products.length === 0 && (
         <EmptyState
-          title="Katalog website memerlukan Supabase"
-          description="Mode demo tidak menulis produk atau foto ke database."
+          title="Katalog belum tersedia"
+          description="Produk dan foto akan tersimpan setelah database tersambung."
         />
       )}
       {!loading && !error && products.length > 0 && filtered.length === 0 && (
@@ -608,7 +606,6 @@ function ProductEditModal({
             key={product.id}
             initialProduct={initialFitProduct}
             variants={fitVariants}
-            isDemo={isDemo}
             onSave={async (fitProduct) => {
               if (!actor) throw new Error('Sesi admin tidak tersedia. Masuk kembali untuk menyimpan Fit Assistant.');
               await getAdminDataService().saveFitProduct(fitProduct, actor);

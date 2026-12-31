@@ -312,6 +312,40 @@
   line-height: 1;
 }
 
+.site-header {
+  --site-header-height: 4.5rem;
+  height: var(--site-header-height);
+}
+
+/* Keep the home header in flow, but pull the hero underneath it. This also
+   preserves sticky behavior inside the page's entrance animation wrapper. */
+.site-header--overlay {
+  margin-bottom: calc(-1 * var(--site-header-height));
+}
+
+.site-header--transparent .header-wordmark {
+  filter: brightness(0) invert(1);
+}
+
+.site-header--transparent .header-utility,
+.site-header--transparent .header-utility:hover {
+  color: var(--locapola-chalk);
+}
+
+.site-header--transparent .header-utility-count {
+  color: rgb(242 240 234 / 0.8);
+}
+
+.site-header--transparent :focus-visible {
+  outline-color: var(--locapola-chalk);
+}
+
+@media (min-width: 40rem) {
+  .site-header {
+    --site-header-height: 4.75rem;
+  }
+}
+
 .header-utility {
   display: inline-flex;
   min-width: 2.75rem;

@@ -29,7 +29,6 @@ const REASONS: StockMovementReason[] = [
 
 export function StockPage({ actor }: { actor: AdminUser }) {
   const service = getAdminDataService();
-  const isDemo = service.mode === 'DEMO';
   const { data, loading, error, reload } = useAsyncData(async () => ({
     products: await service.listProducts(),
     movements: await service.listStockMovements(),
@@ -66,7 +65,7 @@ export function StockPage({ actor }: { actor: AdminUser }) {
         actor
       );
       setFeedback({
-        success: `${isDemo ? 'Tercatat di DEMO: ' : 'Tersimpan: '}${movement.productName} (${movement.variantLabel}) ${formatDelta(movement.delta)} · ${movement.beforeStock} → ${movement.afterStock}`,
+        success: `Tersimpan: ${movement.productName} (${movement.variantLabel}) ${formatDelta(movement.delta)} · ${movement.beforeStock} → ${movement.afterStock}`,
       });
       setSelectedVariantId(null);
       setDelta('1');

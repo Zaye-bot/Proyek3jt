@@ -6,7 +6,6 @@ import { Badge, Card, DataTable, LoadingState, PageHeader, Td, Th, inputClass } 
 
 export function CustomersPage() {
   const service = getAdminDataService();
-  const isDemo = service.mode === 'DEMO';
   const { data, loading, error } = useAsyncData(() => service.listCustomers());
   const [query, setQuery] = useState('');
 
@@ -18,9 +17,7 @@ export function CustomersPage() {
     <div>
       <PageHeader
         title="Pelanggan"
-        subtitle={isDemo
-          ? 'Lihat daftar pelanggan dan ringkasan belanja mereka. Data di halaman ini masih berupa contoh (DEMO).'
-          : 'Lihat daftar pelanggan dan ringkasan belanja dari pesanan yang tersimpan.'}
+        subtitle="Lihat daftar pelanggan dan ringkasan belanja dari pesanan."
       />
       <Card className="mb-5">
         <input

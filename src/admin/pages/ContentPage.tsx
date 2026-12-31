@@ -8,7 +8,6 @@ import { appendContentParagraph } from '../lib/siteValidation';
 import {
   Badge,
   Button,
-  DemoBanner,
   EmptyState,
   Field,
   InlineAlert,
@@ -85,7 +84,6 @@ export function ContentPage({ isDemo = false, actor }: { isDemo?: boolean; actor
         title="Teks Website"
         subtitle="Tambah judul dan paragraf pada bagian informasi yang sudah ada. Simpan sebagai draft atau tampilkan setelah diperiksa."
       />
-      {isDemo && <DemoBanner />}
       <InlineAlert {...feedback} />
       {loading && <LoadingState label="Memuat teks website…" />}
       {error && (
@@ -98,7 +96,7 @@ export function ContentPage({ isDemo = false, actor }: { isDemo?: boolean; actor
         <EmptyState title="Belum ada teks website" description="Bagian informasi yang sudah tersedia akan muncul di sini." />
       )}
       {!loading && !error && isDemo && (data ?? []).length === 0 && (
-        <EmptyState title="Teks website memerlukan Supabase" description="Mode demo tidak mengubah teks website yang sebenarnya." />
+        <EmptyState title="Teks website belum tersedia" description="Teks akan tersimpan setelah database tersambung." />
       )}
       {!loading && !error && (data ?? []).length > 0 && (
         <div className="grid gap-4 md:grid-cols-2">

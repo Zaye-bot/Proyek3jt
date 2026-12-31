@@ -47,3 +47,17 @@ test('account avatar falls back to initials when no photo is available', () => {
   assert.match(html, />SD</);
   assert.doesNotMatch(html, /Masuk owner\/admin/);
 });
+
+test('home hero navbar starts transparent and uses overlay spacing', () => {
+  const html = renderToStaticMarkup(<Header {...baseProps} overlay />);
+  assert.match(html, /site-header--overlay/);
+  assert.match(html, /site-header--transparent/);
+  assert.match(html, /bg-transparent/);
+  assert.match(html, /text-chalk/);
+});
+
+test('non-home navbar stays solid at the top', () => {
+  const html = renderToStaticMarkup(<Header {...baseProps} />);
+  assert.doesNotMatch(html, /site-header--transparent/);
+  assert.match(html, /bg-background/);
+});

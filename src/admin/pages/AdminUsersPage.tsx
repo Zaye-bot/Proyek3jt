@@ -7,7 +7,6 @@ import { Badge, Button, Card, DataTable, InlineAlert, LoadingState, PageHeader, 
 
 export function AdminUsersPage({ actor }: { actor: AdminUser }) {
   const service = getAdminDataService();
-  const isDemo = service.mode === 'DEMO';
   const { data, loading, error, reload } = useAsyncData(() => service.listAdmins());
   const [feedback, setFeedback] = useState<{ error?: string; success?: string }>({});
   const [busyId, setBusyId] = useState<string | null>(null);
@@ -18,7 +17,7 @@ export function AdminUsersPage({ actor }: { actor: AdminUser }) {
     const next = admin.status === 'Active' ? 'Inactive' : 'Active';
     try {
       await service.setAdminStatus(admin.id, next, actor);
-      setFeedback({ success: `${admin.name} ${next === 'Active' ? 'diaktifkan' : 'dinonaktifkan'}${isDemo ? ' pada data DEMO' : ''}.` });
+      setFeedback({ success: `${admin.name} ${next === 'Active' ? 'diaktifkan' : 'dinonaktifkan'}.` });
       reload();
     } catch (err) {
       setFeedback({ error: err instanceof Error ? err.message : 'Gagal mengubah status admin.' });

@@ -221,7 +221,7 @@ class DemoAuthService implements AuthService {
     const normalizedEmail = email.trim().toLowerCase();
     const identity = DEMO_IDENTITIES.find((item) => item.email === normalizedEmail);
     if (!identity || identity.password !== password) {
-      throw new AuthError('Email atau kata sandi DEMO tidak sesuai.');
+      throw new AuthError('Email atau kata sandi tidak sesuai.');
     }
     const user: AdminUser = {
       id: identity.id,

@@ -24,7 +24,6 @@ import { ADMIN_PAGE_PATHS, type AdminPageKey } from '../lib/router';
 import { ADMIN_NAV_ITEMS, getAdminNavigation, type AdminNavItem } from '../lib/navigation';
 import { BRAND_ASSETS } from '../../data/catalog';
 import type { AdminUser } from '../types/admin';
-import { DemoBanner } from './ui';
 
 const NAV_ICONS: Record<AdminPageKey, LucideIcon> = {
   dashboard: LayoutDashboard,
@@ -45,14 +44,12 @@ const NAV_ICONS: Record<AdminPageKey, LucideIcon> = {
 export function AdminShell({
   user,
   activePage,
-  isDemo,
   onNavigate,
   onSignOut,
   children,
 }: {
   user: AdminUser;
   activePage: AdminPageKey | null;
-  isDemo: boolean;
   onNavigate: (path: string) => void;
   onSignOut: () => void;
   children: ReactNode;
@@ -179,11 +176,6 @@ export function AdminShell({
           </header>
 
           <main id="admin-main" className="mx-auto w-full max-w-7xl flex-1 px-5 py-6 md:px-8">
-            {isDemo && (
-              <div className="mb-5">
-                <DemoBanner />
-              </div>
-            )}
             <div key={activePage} className="motion-page-enter">
               {children}
             </div>

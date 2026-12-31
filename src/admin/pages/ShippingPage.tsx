@@ -16,7 +16,6 @@ const SHIPPING_STATUS_LABELS: Record<OrderRecord['shippingStatus'], string> = {
 
 export function ShippingPage({ actor }: { actor: AdminUser }) {
   const service = getAdminDataService();
-  const isDemo = service.mode === 'DEMO';
   const { data, loading, error, reload } = useAsyncData(async () => ({
     orders: await service.listOrders(),
     methods: await service.listShippingMethods(),
@@ -33,7 +32,7 @@ export function ShippingPage({ actor }: { actor: AdminUser }) {
     setBusy(true);
     try {
       await service.updateShippingStatus(order.id, shippingStatus, tracking, actor);
-        setFeedback({ success: `${order.orderNumber}: status ${SHIPPING_STATUS_LABELS[shippingStatus]} dicatat${isDemo ? ' pada data DEMO' : ''}.` });
+        setFeedback({ success: `${order.orderNumber}: status ${SHIPPING_STATUS_LABELS[shippingStatus]} dicatat.` });
       setSelectedId(null);
       setTracking('');
       reload();

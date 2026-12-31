@@ -10,6 +10,8 @@ import { HeaderUtilityIcon } from './HeaderUtilityIcon';
 interface HeaderProps {
   bagCount: number;
   activeSection: string;
+  /** Overlay the home hero until the visitor scrolls. */
+  overlay?: boolean;
   authUser?: AuthUser | null;
   onSignOut?: () => void;
   onNavigate: (id: string) => void;
@@ -20,6 +22,7 @@ interface HeaderProps {
 export function Header({
   bagCount,
   activeSection,
+  overlay = false,
   authUser = null,
   onSignOut,
   onNavigate,
@@ -52,6 +55,7 @@ export function Header({
     };
   }, [authUser]);
   const accountLabel = authUser?.name || authUser?.email || 'akun';
+  const transparent = overlay && !scrolled;
 
   useEffect(() => {
     if (!accountMenuOpen) return;
@@ -69,25 +73,29 @@ export function Header({
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
-  }, []);
+  }, [overlay]);
 
   return (
     <header
       id="siteHeader"
-      className={`sticky top-0 z-40 transition-colors duration-300 ${
-        scrolled
-          ? 'glass border-b border-line/85'
-          : 'border-b border-transparent bg-background/95'
+      className={`site-header sticky top-0 z-40 transition-colors duration-300 ${
+        overlay ? 'site-header--overlay' : ''
+      } ${
+        transparent
+          ? 'site-header--transparent border-b border-transparent bg-transparent bg-gradient-to-b from-black/35 via-black/10 to-transparent text-chalk'
+          : 'border-b border-line/85 bg-background text-ink shadow-sm'
       }`}
     >
-      <div className="shell-container flex items-center justify-between gap-2 px-3 py-3.5 sm:gap-4 sm:px-8 sm:py-4">
+      <div className="shell-container flex h-full items-center justify-between gap-2 px-3 py-3.5 sm:gap-4 sm:px-8 sm:py-4">
         <a
           href="/"
           onClick={(event) => {
             event.preventDefault();
             onNavigate('home');
           }}
-          className="flex shrink-0 items-center gap-1.5 text-ink transition-transform duration-200 hover:scale-[1.02] sm:gap-2.5"
+          className={`flex shrink-0 items-center gap-1.5 transition-transform duration-200 hover:scale-[1.02] sm:gap-2.5 ${
+            transparent ? 'text-chalk' : 'text-ink'
+          }`}
         >
           <img
             src={BRAND_ASSETS.logo}
@@ -122,8 +130,8 @@ export function Header({
                     aria-current={isActive ? 'page' : undefined}
                     className={`whitespace-nowrap shrink-0 transition-all duration-200 hover:-translate-y-0.5 hover:opacity-100 ${
                       isActive
-                        ? 'font-semibold text-ink opacity-100'
-                        : 'text-foreground opacity-80'
+                        ? `font-semibold opacity-100 ${transparent ? 'text-chalk' : 'text-ink'}`
+                        : `${transparent ? 'text-chalk' : 'text-foreground'} opacity-80`
                     }`}
                   >
                     {item.label}
@@ -152,7 +160,11 @@ export function Header({
                 aria-expanded={accountMenuOpen}
                 aria-controls="account-menu"
                 aria-haspopup="menu"
-                className="grid h-8 w-6 place-items-center rounded-full text-muted transition-colors hover:bg-surface hover:text-ink"
+                className={`grid h-8 w-6 place-items-center rounded-full transition-colors ${
+                  transparent
+                    ? 'text-chalk/80 hover:bg-white/10 hover:text-chalk'
+                    : 'text-muted hover:bg-surface hover:text-ink'
+                }`}
               >
                 <ChevronDown className="h-3.5 w-3.5" aria-hidden="true" />
               </button>

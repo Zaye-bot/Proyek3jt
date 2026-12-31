@@ -41,12 +41,10 @@ export function FitDataEditor({
   initialProduct,
   variants,
   onSave,
-  isDemo = true,
 }: {
   initialProduct: FitProduct;
   variants: ProductVariant[];
   onSave: (product: FitProduct) => Promise<void>;
-  isDemo?: boolean;
 }) {
   const [product, setProduct] = useState(initialProduct);
   const [busy, setBusy] = useState(false);
@@ -78,9 +76,7 @@ export function FitDataEditor({
     setMessage('');
     try {
       await onSave(product);
-      setMessage(isDemo
-        ? 'Tersimpan di sesi DEMO.'
-        : 'Data Fit Assistant tersimpan. Aktifkan Fit untuk menampilkannya di website.');
+      setMessage('Data Fit Assistant tersimpan.');
     } catch (error) {
       setMessage(error instanceof Error ? error.message : 'Gagal menyimpan data.');
     } finally {
@@ -106,9 +102,7 @@ export function FitDataEditor({
       </div>
 
       <p className="text-xs leading-5 text-muted">
-        {isDemo
-          ? 'Masukkan lingkar pakaian aktual dalam cm, bukan ukuran tubuh pemakai. Penanda verified membutuhkan catatan sumber pemeriksaan. Semua perubahan hanya tersimpan di sesi DEMO.'
-          : 'Masukkan lingkar pakaian aktual dalam cm, bukan ukuran tubuh pemakai. Penanda verified membutuhkan catatan sumber pemeriksaan. Aktifkan produk hanya setelah dimensi lengkap.'}
+        Masukkan lingkar pakaian aktual dalam cm, bukan ukuran tubuh pemakai. Penanda verified membutuhkan catatan sumber pemeriksaan. Aktifkan produk hanya setelah dimensi lengkap.
       </p>
       {product.sizes.map((size, sizeIndex) => (
         <section key={`${size.sizeLabel}-${sizeIndex}`} className="border-t border-line pt-3">
@@ -270,7 +264,7 @@ export function FitDataEditor({
                 measurements: [
                   ...size.measurements,
                   makeFitMeasurement(
-                    'bust', 1, 1, '', false, '', isDemo ? 'Diperbarui admin · DEMO' : 'Diperbarui admin',
+                    'bust', 1, 1, '', false, '', 'Diperbarui admin',
                   ),
                 ],
               })}

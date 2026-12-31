@@ -21,7 +21,7 @@ export const ADMIN_NAV_ITEMS: AdminNavItem[] = [
   { key: 'returns', label: 'Batal & Retur', permission: 'canManageOrders', section: 'main' },
   { key: 'customers', label: 'Pelanggan', permission: 'canManageCustomers', section: 'main' },
   { key: 'shipping', label: 'Pengiriman', permission: 'canManageShipping', section: 'main' },
-  { key: 'products', label: 'Data Produk (Contoh)', permission: 'canManageProducts', section: 'advanced' },
+  { key: 'products', label: 'Data Produk', permission: 'canManageProducts', section: 'advanced' },
   { key: 'promotions', label: 'Promosi', permission: 'canManagePromotions', section: 'advanced', disabledModule: true },
   { key: 'admins', label: 'Akun Admin', permission: 'canManageAdmins', section: 'advanced' },
   { key: 'audit', label: 'Riwayat Perubahan', permission: 'canViewAuditLog', section: 'advanced' },

@@ -1,5 +1,5 @@
 import { Lock } from 'lucide-react';
-import { Card, DemoBanner, PageHeader } from '../components/ui';
+import { Card, PageHeader } from '../components/ui';
 
 export function PromotionsPage() {
   return (
@@ -8,11 +8,6 @@ export function PromotionsPage() {
         title="Promosi"
         subtitle="Modul tidak tersedia pada MVP. Tidak ada logika voucher, bundling, atau promo otomatis."
       />
-      <div className="mb-5">
-        <DemoBanner>
-          Halaman ini sengaja dinonaktifkan. Tidak ada pembuatan kode promo, diskon otomatis, atau paket bundling sampai pemilik menyetujui aturan promosi.
-        </DemoBanner>
-      </div>
       <Card className="py-12 text-center">
         <Lock size={28} className="mx-auto text-muted" />
         <h2 className="mt-3 font-editorial text-2xl text-ink">Modul Promosi Nonaktif (MVP)</h2>

@@ -4,7 +4,7 @@ import { AuthError, getAuthService } from '../lib/auth';
 import type { DemoIdentity } from '../types/admin';
 import { ADMIN_PAGE_PATHS, navigateAdmin } from '../lib/router';
 import type { AdminSession } from '../types/admin';
-import { Button, Card, DemoBanner, Field, InlineAlert, inputClass } from '../components/ui';
+import { Button, Card, Field, InlineAlert, inputClass } from '../components/ui';
 import { BRAND_ASSETS } from '../../data/catalog';
 
 export function LoginPage({ onSignedIn }: { onSignedIn: (session: AdminSession) => void }) {
@@ -138,14 +138,6 @@ export function LoginPage({ onSignedIn }: { onSignedIn: (session: AdminSession) 
           <h1 className="mt-2 font-editorial text-2xl font-semibold text-ink">
             {view === 'register' ? 'Buat Akun Owner Pertama' : 'Masuk Pengelolaan Toko'}
           </h1>
-
-          {!live && (
-            <div className="mt-4">
-              <DemoBanner>
-                Database belum tersambung. Gunakan salah satu akun DEMO di bawah.
-              </DemoBanner>
-            </div>
-          )}
 
           {notice && <div className="mt-4"><InlineAlert success={notice} /></div>}
           <div className="mt-3"><InlineAlert error={error} /></div>
@@ -309,7 +301,7 @@ export function LoginPage({ onSignedIn }: { onSignedIn: (session: AdminSession) 
                     }}
                     className="min-h-11 rounded-xl border border-line bg-card px-3.5 py-2.5 text-left transition-colors hover:border-ink"
                   >
-                    <p className="text-xs font-semibold text-ink">{identity.label}</p>
+                    <p className="text-xs font-semibold text-ink">{identity.label.replace(' (DEMO)', '')}</p>
                     <p className="text-[11px] text-muted">{identity.description}</p>
                     <p className="mt-0.5 text-[11px] text-muted">
                       {identity.email} / {identity.password}
@@ -325,7 +317,7 @@ export function LoginPage({ onSignedIn }: { onSignedIn: (session: AdminSession) 
                   autoComplete="username"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  placeholder="owner@demo.locapola"
+                  placeholder="nama@email.com"
                   className={inputClass}
                 />
                 <input
@@ -338,7 +330,7 @@ export function LoginPage({ onSignedIn }: { onSignedIn: (session: AdminSession) 
                   className={inputClass}
                 />
                 <Button type="submit" disabled={submitting} className="min-h-11 w-full">
-                  <Lock size={14} aria-hidden="true" /> {submitting ? 'Memeriksa…' : 'Masuk sebagai contoh'}
+                  <Lock size={14} aria-hidden="true" /> {submitting ? 'Memeriksa…' : 'Masuk'}
                 </Button>
               </form>
             </>

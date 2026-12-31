@@ -8,7 +8,6 @@ import { Badge, Button, DataTable, InlineAlert, LoadingState, Modal, PageHeader,
 
 export function OrdersPage({ actor }: { actor: AdminUser }) {
   const service = getAdminDataService();
-  const isDemo = service.mode === 'DEMO';
   const { data, loading, error, reload } = useAsyncData(() => service.listOrders());
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [feedback, setFeedback] = useState<{ error?: string; success?: string }>({});
@@ -21,7 +20,7 @@ export function OrdersPage({ actor }: { actor: AdminUser }) {
     setBusy(true);
     try {
       await service.transitionOrderStatus(order.id, next, actor);
-      setFeedback({ success: `${order.orderNumber} -> ${ORDER_STATUS_LABELS[next]}${isDemo ? ' (DEMO)' : ''}` });
+      setFeedback({ success: `${order.orderNumber} -> ${ORDER_STATUS_LABELS[next]}` });
       reload();
     } catch (err) {
       setFeedback({ error: err instanceof Error ? err.message : 'Transisi ditolak.' });
