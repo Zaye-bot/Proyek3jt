@@ -193,6 +193,14 @@ const IMAGE_PATH_REWRITES: Record<string, string> = {
   '/images/asterblousesoftblue.png':
     '/images/variants/Aster%20Blouse/Aster%20Blouse-Soft%20Blue.webp',
   '/images/leodyoneset.png': '/images/variants/Leody%20Oneset/Leody%20Oneset.webp',
+  '/images/variants/balloon-ivory.jpg':
+    '/images/variants/Balloon%20Pants/Balloon%20Pants-Ivory.webp',
+  '/images/variants/balloon-mahogany.jpg':
+    '/images/variants/Balloon%20Pants/Balloon%20Pants-Mahogany.webp',
+  '/images/variants/balloon-black.jpg':
+    '/images/variants/Balloon%20Pants/Balloon%20Pants-Hitam.webp',
+  '/images/variants/balloon-beige.jpg':
+    '/images/variants/Balloon%20Pants/Balloon%20Pants-Beige.webp',
 };
 
 export function mapProduct(
